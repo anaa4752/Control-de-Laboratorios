@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link,useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import apiFetch from '../services/apiFetch';
 import '../css/auth.css';
@@ -12,6 +12,7 @@ const Login = () => {
   const [error, setError] = useState('');
   const { iniciarSesion } = useContext(AuthContext);
   const [cargando, setCargando] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -29,7 +30,7 @@ const Login = () => {
     try {//Llama a la Api para  que nos devuelva el token y el usuario que inicio sesion
       const datos = await apiFetch('/api/auth/login', 'POST', { email: email.trim(), password });
       iniciarSesion(datos.token, datos.user); // para saber quien ingreso y guardar el token en authContext
-      alert('Sesión iniciada correctamente');
+      navigate('/dashboard');
     } catch (err) {
       setError(err.message);
     }
