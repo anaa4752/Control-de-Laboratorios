@@ -1,0 +1,8 @@
+const Edificios =  [
+  { nombre: 'A', laboratorios: ['AL01', 'AL02', 'AL03'] },
+  { nombre: 'B', laboratorios: ['BL01', 'BL02', 'BL03'] },
+  { nombre: 'D', laboratorios: ['DL01', 'DL02', 'DL03'] },
+  { nombre: 'Vinculación', laboratorios: ['VL01', 'VL02', 'VL03'] },
+];
+
+export default Edificios;
