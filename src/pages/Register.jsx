@@ -11,6 +11,7 @@ const Register = () => {
   const [confirmar, setConfirmar] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const [cargando, setCargando] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -26,6 +27,8 @@ const Register = () => {
     }
 
     setError('');
+    setCargando(true);
+
     try {
       // el rol por defecto de un registro nuevo es USER
       await apiFetch('/api/auth/register', 'POST', {
@@ -40,6 +43,7 @@ const Register = () => {
     } catch (err) {
       setError(err.message);
     }
+    setCargando(false);
   };
 
   return (
@@ -90,8 +94,8 @@ const Register = () => {
 
         {error && <p className="mensaje-error">{error}</p>}
 
-        <button type="submit" className="btn-auth" >
-            Registrarse
+        <button type="submit" className="btn-auth" disabled={cargando}>
+            {cargando ? 'Registrando...' : 'Registrarse'}
         </button>
         <p className="enlace">¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link></p>
       </form>

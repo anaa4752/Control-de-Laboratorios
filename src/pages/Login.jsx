@@ -11,6 +11,7 @@ const Login = () => {
   const [verPassword, setVerPassword] = useState(false);
   const [error, setError] = useState('');
   const { iniciarSesion } = useContext(AuthContext);
+  const [cargando, setCargando] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,6 +24,8 @@ const Login = () => {
     }
 
     setError('');
+    setCargando(true);
+
     try {//Llama a la Api para  que nos devuelva el token y el usuario que inicio sesion
       const datos = await apiFetch('/api/auth/login', 'POST', { email: email.trim(), password });
       iniciarSesion(datos.token, datos.user); // para saber quien ingreso y guardar el token en authContext
@@ -30,6 +33,7 @@ const Login = () => {
     } catch (err) {
       setError(err.message);
     }
+    setCargando(false);
   };
 
   return (
@@ -60,8 +64,8 @@ const Login = () => {
 
         {error && <p className="mensaje-error">{error}</p>}
 
-        <button type="submit" className="btn-auth">
-          Iniciar sesión
+        <button type="submit" className="btn-auth" disabled={cargando}>
+          {cargando ? 'Iniciando sesión...' : 'Iniciar sesión'}
         </button>
         <p className="enlace">¿No tienes cuenta? <Link to="/register">Regístrate</Link></p>
       </form>
