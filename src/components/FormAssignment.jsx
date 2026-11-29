@@ -55,7 +55,7 @@ const FormularioAsignacion = ({ pc, setPcSeleccionada, recargar }) => {
           onChange={(e) => setMateria(e.target.value)}
         />
 
-        <label htmlFor="horasUso">Horas de uso</label>
+        <label htmlFor="horasUso">Horas estimadas de uso</label>
         <input
           id="horasUso"
           type="number"
