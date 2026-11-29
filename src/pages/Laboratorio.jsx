@@ -2,8 +2,10 @@ import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import PcCard from '../components/PcCard';
+import FormularioAsignacion from '../components/FormAssignment';
 import apiFetch from '../services/apiFetch';
 import '../css/laboratorios.css';
+import "../css/asignacion.css";
 
 // C1: cuadrícula de computadoras de UN laboratorio (el nombre viene en la URL)
 const Laboratorio = () => {
@@ -12,6 +14,8 @@ const Laboratorio = () => {
   const [estatus, setEstatus] = useState('TODOS');
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
+  const [pcSeleccionada, setPcSeleccionada] = useState(null); // abre el modal de asignación
+
 
   const cargarComputadoras = async () => {
     setCargando(true);
@@ -39,6 +43,10 @@ const Laboratorio = () => {
 
   const handleSelectEstatus = (e) => {
     setEstatus(e.target.value);
+  };
+
+  const handleAsignar = (pc) => {
+    setPcSeleccionada(pc);
   };
 
   return (
@@ -77,11 +85,18 @@ const Laboratorio = () => {
 
         <section className="lab-grid">
           {pcsFiltradas.map((pc) => (
-            <PcCard key={pc.id} pc={pc} />
+            <PcCard key={pc.id} pc={pc} handleAsignar={handleAsignar}/>
           ))}
         </section>
       </main>
 
+      {pcSeleccionada && (
+        <FormularioAsignacion
+          pc={pcSeleccionada}
+          setPcSeleccionada={setPcSeleccionada}
+          recargar={cargarComputadoras}
+        />
+      )}
     </>
   );
 };
