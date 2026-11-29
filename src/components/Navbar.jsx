@@ -18,7 +18,7 @@ const Navbar = ({ titulo }) => {
 
       <nav className="navbar-enlaces">
         <NavLink to="/dashboard">Laboratorios</NavLink>
-        <NavLink to="/mi-sesion">Mi sesión</NavLink>
+        {usuario.rol === 'USER' && <NavLink to="/mi-sesion">Mi sesión</NavLink>}
         {/* Estos enlaces solo los ve el ADMIN */}
         {usuario.rol === 'ADMIN' && <NavLink to="/usuarios">Usuarios</NavLink>}
         {usuario.rol === 'ADMIN' && <NavLink to="/admin">Panel TI</NavLink>}
