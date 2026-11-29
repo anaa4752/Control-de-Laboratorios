@@ -109,10 +109,9 @@ const MonitorAsignaciones = () => {
                   {tiempo.texto}
                   {tiempo.excedido && ' (excedido)'}
                 </td>
-               <td>{a.estatus}</td>
+                <td>{a.estatus}</td>
                 <td>{a.reporteFalla ? a.descripcionFalla || 'Sí' : '—'}</td>
                 <td>{a.liberacionForzada ? 'Forzada por admin' : a.estatus === 'LIBERADA' ? 'Por el usuario' : '—'}</td>
-                <td>{a.estatus}</td>
                 <td>
                   {a.estatus === 'ASIGNADA' && (
                     <button className="admin-btn-secundario" onClick={() => handleRelease(a.assignmentId)}>
