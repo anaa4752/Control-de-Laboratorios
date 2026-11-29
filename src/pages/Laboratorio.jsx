@@ -7,7 +7,6 @@ import apiFetch from '../services/apiFetch';
 import '../css/laboratorios.css';
 import "../css/asignacion.css";
 
-// C1: cuadrícula de computadoras de UN laboratorio (el nombre viene en la URL)
 const Laboratorio = () => {
   const { nombre } = useParams();
   const [computadoras, setComputadoras] = useState([]);
