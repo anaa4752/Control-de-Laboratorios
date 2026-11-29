@@ -26,7 +26,7 @@ const ProtectedRoute = ({ children, soloAdmin = false,soloUser = false }) => {
     return (
       <main className="contenedor">
         <h1>Acceso restringido</h1>
-        <p>Esta pantalla es solo para usuarios que se asignan computadoras.</p>
+        <p>Esta pantalla es solo para rol USER</p>
         <Link to="/dashboard">Volver a laboratorios</Link>
       </main>
     );

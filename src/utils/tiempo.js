@@ -1,13 +1,18 @@
 // Calcula cuánto tiempo lleva una asignación desde que inició.
-export const calcularTiempo = (inicio, horasEstimadas) => {
+export const calcularTiempo = (inicio, fin, finEstimado) => {
   if (!inicio) {
     return { texto: '—', excedido: false };
   }
-  const minutosTotales = Math.floor((new Date() - new Date(inicio)) / 60000);
+  let hasta = new Date();
+  if (fin) {
+    hasta = new Date(fin);
+  }
+  const minutosTotales = Math.floor((hasta - new Date(inicio)) / 60000);
   const horas = Math.floor(minutosTotales / 60);
   const minutos = minutosTotales % 60;
-  return {
-    texto: `${horas} h ${minutos} min`,
-    excedido: horasEstimadas > 0 && minutosTotales > Number(horasEstimadas) * 60,
-  };
+  let excedido = false;
+  if (finEstimado) {
+    excedido = hasta > new Date(finEstimado);
+  }
+  return { texto: `${horas} h ${minutos} min`, excedido: excedido };
 };

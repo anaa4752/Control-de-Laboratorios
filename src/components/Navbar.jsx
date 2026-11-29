@@ -25,7 +25,7 @@ const Navbar = ({ titulo }) => {
       </nav>
 
       <div className="navbar-usuario">
-        <span>{usuario.nombre} · {usuario.rol}</span>
+        <span>{usuario.nombre} - {usuario.rol}</span>
         <button className="navbar-btn-salir" onClick={handleSalir}>Salir</button>
       </div>
     </header>
