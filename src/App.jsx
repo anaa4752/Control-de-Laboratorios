@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard';
 import Laboratorio from './pages/Laboratorio';
 import ProtectedRoute from './components/ProtectedRoute';
 import MiSesion from './pages/MySession';
+import Usuarios from './pages/Users';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
       <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
       <Route path="/laboratorio/:nombre" element={<ProtectedRoute><Laboratorio /></ProtectedRoute>} />
       <Route path="/mi-sesion" element={<ProtectedRoute><MiSesion /></ProtectedRoute>} />
+      <Route path="/usuarios" element={<ProtectedRoute soloAdmin><Usuarios /></ProtectedRoute>} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
