@@ -1,10 +1,11 @@
+import { useContext } from 'react';
+import { AuthContext } from '../context/AuthContext';
 import '../css/laboratorios.css';
-import {AuthContext} from '../context/AuthContext';
 
 const ICONOS = { DISPONIBLE: '●', OCUPADA: '■', MANTENIMIENTO: '▲' };
 
 // Igual que el componente Paciente recibe los datos por props
-const PcCard = ({ pc }) => {
+const PcCard = ({ pc,handleAsignar }) => {
   const { usuario } = useContext(AuthContext);
   // Clase de color según el estatus de las pcs
   let color = 'pc-disponible';

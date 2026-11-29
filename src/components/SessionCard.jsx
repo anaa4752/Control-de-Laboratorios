@@ -39,9 +39,9 @@ const TarjetaSesion = ({ asignacion, recargar }) => {
       <h2 className="sesion-pc">{asignacion.pc}</h2>
       <p>Laboratorio: {asignacion.laboratorio}</p>
       {asignacion.materia && <p>Materia: {asignacion.materia}</p>}
-      {asignacion.inicio && <p>Inició: {new Date(asignacion.inicio).toLocaleString()}</p>}
+      {asignacion.inicio && <p>Inicio: {new Date(asignacion.inicio).toLocaleString()}</p>}
       {asignacion.horasUso && <p>Horas estimadas: {asignacion.horasUso}</p>}
-      {asignacion.inicio && <p>Llevas: {tiempo.texto}</p>}
+      {asignacion.inicio && <p>Duracion: {tiempo.texto}</p>}
       {tiempo.excedido && (
         <p className="sesion-excedido">Tiempo excedido: libera el equipo si ya terminaste.</p>
       )}
