@@ -17,6 +17,13 @@ const PcCard = ({ pc }) => {
       <h3 className="pc-inventario">{pc.numeroInventario}</h3>
       <p className="pc-specs">{pc.especificaciones}</p>
       <span className={`pc-estatus ${color}`}>{ICONOS[pc.estatus]} {pc.estatus}</span>
+      <button
+        className="btn-asignar"
+        disabled={pc.estatus !== 'DISPONIBLE'}
+        onClick={() => handleAsignar(pc)}
+      >
+        Asignar
+      </button>
     </article>
   );
 };
