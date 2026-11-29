@@ -15,7 +15,13 @@ function App() {
       <Route path="/register" element={<Register />} />
       <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
       <Route path="/laboratorio/:nombre" element={<ProtectedRoute><Laboratorio /></ProtectedRoute>} />
+<<<<<<< Updated upstream
       <Route path="/mi-sesion" element={<ProtectedRoute><MiSesion /></ProtectedRoute>} />
+=======
+      <Route path="/mi-sesion" element={<ProtectedRoute soloUser><MiSesion /></ProtectedRoute>} />
+      <Route path="/usuarios" element={<ProtectedRoute soloAdmin><Usuarios /></ProtectedRoute>} />
+      <Route path="/admin" element={<ProtectedRoute soloAdmin><Admin /></ProtectedRoute>} />
+>>>>>>> Stashed changes
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
