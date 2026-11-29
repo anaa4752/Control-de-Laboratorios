@@ -11,7 +11,7 @@ const TarjetaSesion = ({ asignacion, recargar }) => {
   const [enviando, setEnviando] = useState(false);
 
   // Tiempo que lleva con el equipo y si ya pasó de las horas estimadas
-  const tiempo = calcularTiempo(asignacion.inicio, asignacion.horasUso);
+  const tiempo = calcularTiempo(asignacion.inicio,null, asignacion.finEstimado);
 
   const handleRelease = async () => {
     // si realiza un reporte, la descripción es obligatoria
@@ -41,6 +41,7 @@ const TarjetaSesion = ({ asignacion, recargar }) => {
       {asignacion.materia && <p>Materia: {asignacion.materia}</p>}
       {asignacion.inicio && <p>Inicio: {new Date(asignacion.inicio).toLocaleString()}</p>}
       {asignacion.horasUso && <p>Horas estimadas: {asignacion.horasUso}</p>}
+      {asignacion.finEstimado && <p>Debe terminar: {new Date(asignacion.finEstimado).toLocaleString()}</p>}
       {asignacion.inicio && <p>Duracion: {tiempo.texto}</p>}
       {tiempo.excedido && (
         <p className="sesion-excedido">Tiempo excedido: libera el equipo si ya terminaste.</p>

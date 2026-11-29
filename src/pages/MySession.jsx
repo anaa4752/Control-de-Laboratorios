@@ -17,9 +17,7 @@ const MiSesion = () => {
     try {
       const datos = await apiFetch('/api/labs/assignments');
       // Solo los equipos ASIGNADOS del usuario. El USER recibe los suyos; el ADMIN recibe todos y se filtra por nombre
-      const propias = datos.filter(
-        (a) => a.estatus === 'ASIGNADA' && (usuario.rol === 'USER' || a.usuario === usuario.nombre)
-      );
+      const propias = datos.filter((a) => a.estatus === 'ASIGNADA' && a.userId === usuario.id);
       setAsignaciones(propias);
     } catch (err) {
       setError(err.message);
