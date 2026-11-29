@@ -1,0 +1,83 @@
+.sesion-lista { 
+    display: grid; 
+    gap: 14px; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+}
+
+.sesion-tarjeta { 
+    background: #fff; 
+    border-radius: 14px; 
+    border-top: 6px solid #B83A3A; 
+    padding: 18px; 
+    box-shadow: 0 4px 12px rgba(64, 79, 104, .15); 
+}
+
+.sesion-tarjeta p { 
+    margin: 4px 0; 
+}
+
+.sesion-pc { 
+    margin: 0 0 6px; 
+}
+
+.sesion-check { 
+    display: flex; 
+    gap: 10px; 
+    align-items: center; 
+    font-weight: 600; 
+    margin: 14px 0 8px; 
+}
+
+.sesion-check input { 
+    width: 20px; 
+    height: 20px; 
+}
+
+.sesion-tarjeta label { 
+    display: block; 
+    font-weight: 600; 
+    font-size: .9rem; 
+}
+
+.sesion-tarjeta textarea { 
+    width: 100%; 
+    padding: 10px; 
+    border: 1px solid #7A859D; 
+    border-radius: 10px; 
+    font: inherit; 
+    color: #404F68; 
+    margin-top: 4px; 
+}
+
+.sesion-btn { 
+    width: 100%; 
+    margin-top: 14px; 
+    padding: 12px; 
+    border: 0; 
+    border-radius: 10px; 
+    background: #404F68; 
+    color: #fff; 
+    font: inherit; 
+    font-weight: 700; 
+    cursor: pointer; 
+}
+
+.sesion-btn:disabled { 
+    opacity: .5; 
+    cursor: not-allowed; 
+}
+
+.sesion-vacia { 
+    background: #fff; 
+    border-radius: 14px; 
+    padding: 24px; 
+    text-align: center; 
+}
+
+.sesion-excedido { 
+    background: #FBF0C9; 
+    color: #7A4E00; 
+    font-weight: 700; 
+    padding: 8px 10px; 
+    border-radius: 8px; 
+}
