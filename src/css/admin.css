@@ -1,0 +1,114 @@
+.admin-tabs { 
+    display: flex; 
+    gap: 8px; 
+    flex-wrap: wrap; 
+    margin-bottom: 16px; 
+}
+
+.admin-tab { 
+    background: #fff; 
+    color: #404F68; 
+    border: 1px solid #7A859D; 
+    border-radius: 999px; 
+    padding: 10px 18px; 
+    font: inherit; 
+    cursor: pointer; 
+}
+
+.admin-tab-activa { 
+    background: #404F68; 
+    color: #fff; 
+    border-color: #404F68; 
+    font-weight: 700; 
+}
+
+.admin-formulario { 
+    background: #fff; 
+    border-radius: 14px; 
+    padding: 20px; 
+    max-width: 480px; 
+    box-shadow: 0 4px 12px rgba(64, 79, 104, .15); 
+}
+
+.admin-formulario h2 { 
+    margin: 0 0 8px; 
+}
+
+.admin-formulario label { 
+    display: block; 
+    font-weight: 600; 
+    font-size: .9rem; 
+    margin: 12px 0 4px; 
+}
+
+.admin-formulario input[type="text"], .admin-formulario select { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #7A859D; 
+    border-radius: 10px; 
+    font: inherit; 
+    color: #404F68; 
+    background: #fff; 
+}
+
+.admin-perifericos { 
+    border: 1px solid #B9C1D0; 
+    border-radius: 10px; 
+    margin-top: 14px; 
+}
+
+.admin-check { 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 6px; 
+    margin: 4px 14px 4px 0 !important; 
+    font-weight: 400 !important; 
+}
+
+.admin-btn { 
+    width: 100%; 
+    margin-top: 16px; 
+    padding: 12px; 
+    border: 0;
+    border-radius: 10px; 
+    background: #404F68; 
+    color: #fff; 
+    font: inherit; 
+    font-weight: 700; 
+    cursor: pointer; 
+}
+
+.admin-btn:disabled { 
+    opacity: .5; 
+    cursor: not-allowed; 
+}
+
+.admin-btn-secundario { 
+    background: transparent; 
+    color: #404F68; 
+    border: 1px solid #404F68; 
+    border-radius: 10px; 
+    padding: 8px 14px; 
+    font: inherit; 
+    cursor: pointer; 
+}
+
+.admin-seccion { 
+    margin-bottom: 24px; 
+}
+
+.admin-encabezado { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: 12px; 
+    margin-bottom: 8px; 
+}
+
+.admin-encabezado h2 { 
+    margin: 0; 
+}
+
+.fila-excedida td { 
+    background: #FBF0C9; 
+}

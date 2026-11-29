@@ -1,0 +1,50 @@
+.tabla-contenedor { 
+    overflow-x: auto; 
+    background: #fff; 
+    border-radius: 14px; 
+    box-shadow: 0 4px 12px rgba(64, 79, 104, .15); 
+}
+
+.tabla { 
+    width: 100%; 
+    border-collapse: collapse; 
+    font-size: .9rem; 
+}
+
+.tabla th { 
+    text-align: left; 
+    color: #55617A; 
+    font-size: .75rem; 
+    text-transform: uppercase; 
+    letter-spacing: .05em; 
+}
+
+.tabla th, .tabla td { 
+    padding: 10px 12px; 
+    border-bottom: 1px solid #B9C1D0; 
+}
+
+.tabla select { 
+    padding: 6px 8px; 
+    border: 1px solid #7A859D; 
+    border-radius: 8px; 
+    font: inherit; 
+    color: #404F68; 
+}
+
+.badge { 
+    font-size: .75rem; 
+    font-weight: 700; 
+    padding: 3px 10px; 
+    border-radius: 999px; 
+}
+
+.badge-activo { 
+    background: #E4F1EA; 
+    color: #17613F; 
+}
+
+.badge-inactivo { 
+    background: #F8E4E4; 
+    color: #962D2D; 
+}

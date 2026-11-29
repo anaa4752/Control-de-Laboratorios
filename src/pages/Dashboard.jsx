@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar';
 import LabCard from '../components/LabCard';
 import EdificioCard from '../components/BuildingCard';
 import apiFetch from '../services/apiFetch';
-import Edificios from '../utils/edificios';
+import  {Edificios} from '../utils/edificios';
 import '../css/dashboard.css';
 
 const Dashboard = () => {
