@@ -27,8 +27,8 @@ const MonitorAsignaciones = () => {
     cargarAsignaciones();
   }, []);
 
-  const handleSelectVista = (e) => {
-    setVista(e.target.value);
+  const handleVista = (nuevaVista) => {
+    setVista(nuevaVista);
   };
 
   // Fecha y hora de inicio en horario local
@@ -36,6 +36,8 @@ const MonitorAsignaciones = () => {
     if (!fecha) return '—';
     return new Date(fecha).toLocaleString();
   };
+
+  const totalActivas = asignaciones.filter((a) => a.estatus === 'ASIGNADA').length;
 
   let asignacionesMostradas = asignaciones;
   if (vista === 'ACTIVAS') {
@@ -58,15 +60,27 @@ const MonitorAsignaciones = () => {
   };
 
   return (
-    <section className="admin-seccion">
-      <div className="admin-encabezado">
+   <section className="admin-seccion">
         <h2>Asignaciones</h2>
-        <select aria-label="Tipo de asignaciones" value={vista} onChange={(e) => handleSelectVista(e)}>
-          <option value="ACTIVAS">Activas</option>
-          <option value="HISTORIAL">Historial</option>
-        </select>
-        <button className="admin-btn-secundario" onClick={cargarAsignaciones}>Actualizar</button>
-      </div>
+        <p className="admin-subtitulo">Equipos en uso ahora y el historial de todas las asignaciones.</p>
+        <div className="admin-barra">
+          <div className="vista-botones" role="group" aria-label="Tipo de asignaciones">
+            <button
+              className={`vista-boton ${vista === 'ACTIVAS' ? 'vista-boton-activo' : ''}`}
+              onClick={() => handleVista('ACTIVAS')}
+            >
+              Activas ({totalActivas})
+            </button>
+            <button
+              className={`vista-boton ${vista === 'HISTORIAL' ? 'vista-boton-activo' : ''}`}
+              onClick={() => handleVista('HISTORIAL')}
+            >
+              Historial ({asignaciones.length})
+            </button>
+          </div>
+
+          <button className="admin-actualizar" onClick={cargarAsignaciones}>↻ Actualizar</button>
+        </div>
 
       {cargando && <p>Cargando asignaciones...</p>}
       {error && <p className="mensaje-error">{error}</p>}
@@ -82,7 +96,7 @@ const MonitorAsignaciones = () => {
               <th>Matrícula</th>
               <th>Materia</th>
               <th>Horas</th>
-              <th>Inicio (fecha y hora)</th>
+              <th>Inicio</th>
               <th>Fin</th>
               <th>Duración</th>
               <th>Estatus</th>

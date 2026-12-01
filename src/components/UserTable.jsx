@@ -3,6 +3,7 @@ import { AuthContext } from '../context/AuthContext';
 import apiFetch from '../services/apiFetch';
 import '../css/tabla.css';
 import '../css/usuarios.css';
+import '../css/admin.css';
 
 const TablaUsuarios = () => {
   const { usuario } = useContext(AuthContext);
@@ -41,6 +42,18 @@ const TablaUsuarios = () => {
     }
   };
 
+  const handleActivo = async (u) => {
+    const accion = u.activo ? 'desactivar' : 'activar';
+    if (!window.confirm(`¿Seguro que quieres ${accion} a ${u.nombre}?`)) return;
+    setError('');
+    try {
+      await apiFetch(`/api/users/${u.id}/status`, 'PATCH', { activo: !u.activo });
+      setUsuarios(usuarios.map((x) => (x.id === u.id ? { ...x, activo: !u.activo } : x)));
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
   return (
     <section className="usuarios-seccion">
 
@@ -66,6 +79,8 @@ const TablaUsuarios = () => {
               <th>Correo</th>
               <th>Estatus</th>
               <th>Rol</th>
+              <th>Acción</th>
+
             </tr>
           </thead>
           <tbody>
@@ -90,6 +105,22 @@ const TablaUsuarios = () => {
                     <option value="USER">USER</option>
                     <option value="ADMIN">ADMIN</option>
                   </select>
+                </td>
+                <td>
+                  {/* El ADMIN no puede desactivar su propia cuenta */}
+                  {u.activo ? (
+                    <button
+                      className="admin-btn-peligro"
+                      disabled={u.id === usuario.id}
+                      onClick={() => handleActivo(u)}
+                    >
+                      Desactivar
+                    </button>
+                  ) : (
+                    <button className="admin-btn-activar" onClick={() => handleActivo(u)}>
+                      Activar
+                    </button>
+                  )}
                 </td>
               </tr>
             ))}
