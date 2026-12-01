@@ -3,13 +3,12 @@ import Navbar from '../components/Navbar';
 import FormularioComputadora from '../components/FormComputer';
 import FormularioEquipo from '../components/FormEquipment';
 import MonitorAsignaciones from '../components/AssignmentMonitor';
-import TablaUsuarios from '../components/UserTable';
 import '../css/admin.css';
 
 const SECCIONES = [
-  { id: 'computadora', nombre: 'Computadora' },
+  { id: 'computadora', nombre: 'Computadoras' },
   { id: 'equipo', nombre: 'Equipo' },
-  { id: 'monitor', nombre: 'Asignaciones y usuarios' },
+  {id: 'asignaciones', nombre: 'Asignaciones'},
 ];
 
 const Admin = () => {
@@ -37,12 +36,7 @@ const Admin = () => {
 
         {seccion === 'computadora' && <FormularioComputadora />}
         {seccion === 'equipo' && <FormularioEquipo />}
-        {seccion === 'monitor' && (
-          <>
-            <MonitorAsignaciones />
-            <TablaUsuarios />
-          </>
-        )}
+        {seccion === 'asignaciones' && <MonitorAsignaciones />}
       </main>
     </>
   );

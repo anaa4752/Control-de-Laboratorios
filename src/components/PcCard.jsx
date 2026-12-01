@@ -5,7 +5,7 @@ import '../css/laboratorios.css';
 const ICONOS = { DISPONIBLE: '●', OCUPADA: '■', MANTENIMIENTO: '▲' };
 
 // Igual que el componente Paciente recibe los datos por props
-const PcCard = ({ pc,handleAsignar }) => {
+const PcCard = ({ pc,handleAsignar, handleEditar }) => {
   const { usuario } = useContext(AuthContext);
   // Clase de color según el estatus de las pcs
   let color = 'pc-disponible';
@@ -29,6 +29,15 @@ const PcCard = ({ pc,handleAsignar }) => {
           Asignar
         </button>
     )}
+    {usuario.rol === 'ADMIN' && (// el admin edita o elimina las pcs en lugar de asignarlas
+        <div className="pc-acciones">
+          <button 
+          className="btn-asignar" 
+          onClick={() => handleEditar(pc)}>
+            Editar
+          </button>
+        </div>
+      )}
     </article>
   );
 };

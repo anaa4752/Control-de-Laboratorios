@@ -48,3 +48,13 @@
     background: #F8E4E4; 
     color: #962D2D; 
 }
+
+.badge-neutro { 
+    background: #E7EAF0; 
+    color: #404F68; 
+}
+
+.tabla tbody tr:hover { 
+    background: #F2F2F2; 
+}
+

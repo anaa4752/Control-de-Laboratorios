@@ -1,24 +1,25 @@
 .admin-tabs { 
     display: flex; 
-    gap: 8px; 
+    gap: 4px; 
     flex-wrap: wrap; 
-    margin-bottom: 16px; 
+    border-bottom: 1px solid #7A859D;
+    margin-bottom: 20px; 
 }
 
 .admin-tab { 
-    background: #fff; 
+    background: transparent; 
     color: #404F68; 
-    border: 1px solid #7A859D; 
-    border-radius: 999px; 
-    padding: 10px 18px; 
+    border: 0; 
+    border-bottom: 3px solid transparent;
+    border-radius: 0; 
+    padding: 10px 16px; 
     font: inherit; 
     cursor: pointer; 
 }
 
 .admin-tab-activa { 
-    background: #404F68; 
-    color: #fff; 
-    border-color: #404F68; 
+    color: #404F68; 
+    border-bottom-color: #404F68; 
     font-weight: 700; 
 }
 
@@ -112,3 +113,113 @@
 .fila-excedida td { 
     background: #FBF0C9; 
 }
+
+.modal-overlay .admin-formulario { 
+    width: 100%; 
+    max-height: 90vh; 
+    overflow-y: auto; 
+}
+
+.admin-formulario select { 
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #7A859D; 
+    border-radius: 10px; 
+    font: inherit; 
+    color: #404F68; 
+    background: #fff; 
+}
+
+.admin-btn-cancelar { 
+    width: 100%; 
+    margin-top: 10px; 
+}
+
+.admin-subtitulo { 
+    color: #55617A; 
+    font-size: .9rem; 
+    margin: 0 0 14px; 
+}
+
+.admin-tab:hover { 
+    border-bottom-color: #7A859D; 
+}
+
+.vista-botones { 
+    display: inline-flex; 
+    background: #F2F2F2; 
+    border: 1px solid #B9C1D0; 
+    border-radius: 999px; 
+    padding: 4px; 
+    margin-bottom: 14px; 
+    gap: 4px; 
+}
+
+.vista-boton { 
+    background: transparent; 
+    color: #404F68; 
+    border: 0; 
+    border-radius: 999px; 
+    padding: 8px 18px; 
+    font: inherit; 
+    font-weight: 600; 
+    cursor: pointer; 
+}
+
+.vista-boton-activo { 
+    background: #404F68; 
+    color: #fff; 
+    box-shadow: 0 2px 6px rgba(64, 79, 104, .3); 
+}
+
+.admin-barra { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    gap: 12px; 
+    flex-wrap: wrap; 
+    margin-bottom: 14px; 
+}
+
+.admin-actualizar { 
+    background: transparent; 
+    color: #404F68; 
+    border: 0; 
+    font: inherit; 
+    font-weight: 600; 
+    cursor: pointer; 
+}
+
+.admin-actualizar:hover { 
+    text-decoration: underline; 
+}
+.admin-btn-peligro { 
+    background: transparent; 
+    color: #962D2D; 
+    border: 1px solid #962D2D; 
+    border-radius: 10px; 
+    padding: 6px 12px; 
+    font: inherit; 
+    cursor: pointer; 
+}
+
+.admin-btn-peligro:disabled { 
+    opacity: .4; 
+    cursor: not-allowed; 
+}
+
+.admin-btn-activar { 
+    background: transparent; 
+    color: #17613F; 
+    border: 1px solid #17613F; 
+    border-radius: 10px; 
+    padding: 6px 12px; 
+    font: inherit; 
+    cursor: pointer; 
+}
+
+.admin-btn-activar:disabled { 
+    opacity: .4; 
+    cursor: not-allowed; 
+}
+
