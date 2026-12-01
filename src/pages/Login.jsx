@@ -20,10 +20,8 @@ const Login = () => {
     //Validacion de que todos los campos esten llenos
     if ([email.trim(), password.trim()].includes('')) {
       setError('Todos los campos son obligatorios');
-      return;
-      
+      return; 
     }
-
     setError('');
     setCargando(true);
 

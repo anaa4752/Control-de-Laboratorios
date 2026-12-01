@@ -21,6 +21,11 @@ const Register = () => {
       setError('Todos los campos son obligatorios');
       return;
     }
+    if (password.length <= 6) {
+      setError('La contraseña debe ser mayor a 6 caracteres');
+      return;
+    }
+    
     if (password !== confirmar) {
       setError('Las contraseñas no coinciden');
       return;
