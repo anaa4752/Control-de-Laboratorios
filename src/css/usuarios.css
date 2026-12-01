@@ -1,0 +1,15 @@
+.usuarios-seccion { 
+    margin-bottom: 24px; 
+}
+
+.usuarios-buscador { 
+    width: 100%; 
+    max-width: 360px; 
+    padding: 12px; 
+    margin: 8px 0 14px; 
+    border: 1px solid #7A859D; 
+    border-radius: 10px; 
+    font: inherit; 
+    color: #404F68; 
+    background: #fff; 
+}

@@ -1,0 +1,45 @@
+import { useState } from 'react';
+import Navbar from '../components/Navbar';
+import FormularioComputadora from '../components/FormComputer';
+import FormularioEquipo from '../components/FormEquipment';
+import MonitorAsignaciones from '../components/AssignmentMonitor';
+import '../css/admin.css';
+
+const SECCIONES = [
+  { id: 'computadora', nombre: 'Computadoras' },
+  { id: 'equipo', nombre: 'Equipo' },
+  {id: 'asignaciones', nombre: 'Asignaciones'},
+];
+
+const Admin = () => {
+  const [seccion, setSeccion] = useState('computadora');
+
+  const handleSeccion = (id) => {
+    setSeccion(id);
+  };
+
+  return (
+    <>
+      <Navbar titulo="PANEL DE SOPORTE TI" />
+      <main className="contenedor">
+        <div className="admin-tabs">
+          {SECCIONES.map((s) => (
+            <button
+              key={s.id}
+              className={`admin-tab ${seccion === s.id ? 'admin-tab-activa' : ''}`}
+              onClick={() => handleSeccion(s.id)}
+            >
+              {s.nombre}
+            </button>
+          ))}
+        </div>
+
+        {seccion === 'computadora' && <FormularioComputadora />}
+        {seccion === 'equipo' && <FormularioEquipo />}
+        {seccion === 'asignaciones' && <MonitorAsignaciones />}
+      </main>
+    </>
+  );
+};
+
+export default Admin;
